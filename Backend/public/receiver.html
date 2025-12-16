@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <title>NDMA Alert Receiver</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .status {
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dc2626; /* red for disconnected */
+            animation: blink 2s infinite;
+        }
+        .status-dot.connected {
+            background: #10b981; /* green when connected */
+            animation: none;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .connect-btn {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .connect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(59, 130, 246, 0.6);
+        }
+
+        .connect-btn:active {
+            transform: translateY(0);
+        }
+
+        .connect-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .alert-display {
+            display: none;
+            padding: 2rem;
+            border-radius: 20px;
+            background: rgba(220, 38, 38, 0.95);
+            border: 3px solid #ef4444;
+            margin-bottom: 1rem;
+            animation: flash 0.5s infinite alternate;
+        }
+
+        @keyframes flash {
+            0% { background: rgba(220, 38, 38, 0.95); box-shadow: 0 0 30px rgba(220, 38, 38, 0.8); }
+            100% { background: rgba(239, 68, 68, 1); box-shadow: 0 0 50px rgba(220, 38, 38, 1); }
+        }
+
+        .alert-display.active {
+            display: block;
+        }
+
+        .alert-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .alert-headline {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .alert-instruction {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: #fef2f2;
+        }
+
+        .info-box {
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-top: 2rem;
+        }
+
+        body.alert-active {
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+            animation: bg-pulse 1s infinite alternate;
+        }
+
+        @keyframes bg-pulse {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.3); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📡</div>
+        <h1>NDMA Alert Receiver</h1>
+        <p class="subtitle">Maharashtra Disaster Management Grid</p>
+
+        <div class="status" id="status">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="status-text">Waiting for Signal</span>
+            </div>
+        </div>
+
+        <button class="connect-btn" id="connect-btn">
+            🔌 Connect to Grid
+        </button>
+
+        <div class="alert-display" id="alert-display">
+            <div class="alert-label">🚨 EMERGENCY ALERT</div>
+            <div class="alert-headline" id="alert-headline"></div>
+            <div class="alert-instruction" id="alert-instruction"></div>
+        </div>
+
+        <div class="info-box">
+            <strong>ℹ️ How it works:</strong><br>
+            Tap "Connect to Grid" to enable real-time alerts. Your device will receive emergency notifications instantly via WebSocket. Audio and vibration require user interaction due to browser policies.
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="siren" src="/siren.mp3" loop preload="auto"></audio>
+
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const connectBtn = document.getElementById('connect-btn');
+        const statusText = document.getElementById('status-text');
+        const alertDisplay = document.getElementById('alert-display');
+        const alertHeadline = document.getElementById('alert-headline');
+        const alertInstruction = document.getElementById('alert-instruction');
+        const sirenAudio = document.getElementById('siren');
+        const statusDot = document.querySelector('.status-dot');
+        let socket = null;
+        let isConnected = false;
+
+        // Connect Button Handler
+        connectBtn.addEventListener('click', () => {
+            if (!isConnected) {
+                connectToGrid();
+            }
+        });
+
+        function connectToGrid() {
+            // Connect to Socket.IO server (auto-detect origin)
+            socket = io();
+
+            socket.on('connect', () => {
+                isConnected = true;
+                statusText.textContent = '✅ Connected to Emergency Grid';
+                connectBtn.textContent = '🟢 Grid Active';
+                statusDot.classList.add('connected');
+                connectBtn.disabled = true;
+                console.log('📱 Connected to NDMA Grid:', socket.id);
+            });
+
+            socket.on('disconnect', () => {
+                isConnected = false;
+                statusText.textContent = '❌ Connection Lost';
+                connectBtn.textContent = '🔄 Reconnect';
+                statusDot.classList.remove('connected');
+                connectBtn.disabled = false;
+                console.log('📴 Disconnected from grid');
+            });
+
+            // Listen for Alert Events
+            socket.on('trigger_alert', (data) => {
+                console.log('🚨 Alert received:', data);
+                handleAlert(data);
+            });
+        }
+
+        function handleAlert(alertData) {
+            // Update DOM
+            alertHeadline.textContent = alertData.headline;
+            alertInstruction.textContent = alertData.instruction;
+            alertDisplay.classList.add('active');
+            document.body.classList.add('alert-active');
+
+            // Play Siren
+            sirenAudio.play().catch(err => {
+                console.log('Audio playback blocked:', err);
+            });
+
+            // Vibrate Phone (if supported)
+            if ('vibrate' in navigator) {
+                // Vibration pattern: [vibrate, pause, vibrate, ...]
+                navigator.vibrate([500, 200, 500, 200, 500]);
+                
+                // Continue vibrating every 3 seconds
+                setInterval(() => {
+                    navigator.vibrate([500, 200, 500]);
+                }, 3000);
+            }
+
+            // Optional: Wake Lock to keep screen on (if supported)
+            if ('wakeLock' in navigator) {
+                navigator.wakeLock.request('screen').catch(err => {
+                    console.log('Wake lock error:', err);
+                });
+            }
+        }
+
+        // Stop Alert (tap anywhere on alert to dismiss)
+        alertDisplay.addEventListener('click', () => {
+            sirenAudio.pause();
+            sirenAudio.currentTime = 0;
+            alertDisplay.classList.remove('active');
+            document.body.classList.remove('alert-active');
+            navigator.vibrate(0); // Stop vibration
+        });
+    </script>
+</body>
+</html>

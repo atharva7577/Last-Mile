@@ -1,0 +1,291 @@
+/* ====================================
+   BRIDGEFY MESH NETWORK VISUALIZATION
+   ==================================== */
+
+.mesh-network-container {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.mesh-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.mesh-icon {
+    font-size: 1.5rem;
+}
+
+.mesh-title {
+    flex: 1;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #3b82f6;
+    font-family: 'Courier New', monospace;
+}
+
+.mesh-status {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    background: rgba(107, 114, 128, 0.2);
+    color: #6b7280;
+    border: 1px solid #6b7280;
+}
+
+.mesh-status.active {
+    background: rgba(220, 38, 38, 0.2);
+    color: #dc2626;
+    border-color: #dc2626;
+    animation: pulse-status 1s infinite;
+}
+
+@keyframes pulse-status {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* SVG Styling */
+.mesh-svg {
+    width: 100%;
+    height: auto;
+    min-height: 400px;
+}
+
+/* Connection Lines */
+.connection-line {
+    stroke: #3b82f6;
+    stroke-width: 2;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.connection-line.peer-to-peer {
+    stroke: #fbbf24;
+    stroke-width: 3;
+    opacity: 0.7;
+}
+
+/* Pulse Animation */
+.pulse {
+    fill: #10b981;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 10px #10b981);
+}
+
+.pulse-1 {
+    animation: pulse-glow 1s infinite;
+}
+
+.pulse-2 {
+    animation: pulse-glow 1s 1.5s infinite;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        opacity: 0.9;
+        r: 8;
+        filter: drop-shadow(0 0 10px #10b981);
+    }
+
+    50% {
+        opacity: 1;
+        r: 12;
+        filter: drop-shadow(0 0 20px #10b981);
+    }
+}
+
+/* Node Styling */
+.node {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.node:hover {
+    transform: scale(1.1);
+}
+
+.node-label {
+    font-size: 2rem;
+    fill: #ffffff;
+    user-select: none;
+}
+
+.node-name {
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    fill: #e5e7eb;
+    user-select: none;
+}
+
+.node-name.remote {
+    fill: #dc2626;
+    font-weight: 900;
+}
+
+.node-status {
+    font-size: 0.625rem;
+    font-family: 'Courier New', monospace;
+    fill: #6b7280;
+    user-select: none;
+}
+
+.node-status.remote {
+    fill: #fbbf24;
+    font-weight: 700;
+}
+
+.disconnected-icon {
+    font-size: 1.5rem;
+    opacity: 0.8;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Urban Node */
+.urban-node circle:first-child {
+    animation: node-pulse-urban 2s ease-in-out infinite;
+}
+
+@keyframes node-pulse-urban {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 10px #3b82f6);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 20px #3b82f6);
+    }
+}
+
+/* Rural Node */
+.rural-node circle:first-child {
+    animation: node-pulse-rural 2s ease-in-out infinite;
+}
+
+@keyframes node-pulse-rural {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 10px #3b82f6);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 20px #3b82f6);
+    }
+}
+
+/* Remote Node (Isolated) */
+.remote-node circle:first-child {
+    animation: node-pulse-remote 2s ease-in-out infinite;
+}
+
+@keyframes node-pulse-remote {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 10px #dc2626);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px #dc2626);
+    }
+}
+
+/* Legend */
+.legend {
+    opacity: 0.8;
+}
+
+.legend-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    fill: #9ca3af;
+    letter-spacing: 1px;
+}
+
+.legend-text {
+    font-size: 0.75rem;
+    font-family: 'Courier New', monospace;
+    fill: #9ca3af;
+}
+
+/* Alert Message */
+.alert-message {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: 'Courier New', monospace;
+    color: #fbbf24;
+    text-align: center;
+    animation: message-pulse 1s infinite;
+}
+
+@keyframes message-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mesh-svg {
+        min-height: 300px;
+    }
+
+    .node-name {
+        font-size: 0.75rem;
+    }
+
+    .node-status {
+        font-size: 0.5rem;
+    }
+
+    .node-label {
+        font-size: 1.5rem;
+    }
+}

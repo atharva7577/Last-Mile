@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>NDMA-2025-MUM-001</identifier>
+  <sender>ndma@gov.in</sender>
+  <sent>2025-07-26T14:30:00+05:30</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <code >IPAWSv1.0</code>
+  
+  <!-- English Version -->
+  <info>
+    <language>en-IN</language>
+    <category>Met</category>
+    <event>Flash Flood</event>
+    <urgency>Immediate</urgency>
+    <severity>Extreme</severity>
+    <certainty>Observed</certainty>
+    <eventCode>
+      <valueName>SAME</valueName>
+      <value>FFW</value>
+    </eventCode>
+    <headline>Red Alert: Flash Flood in Andheri East</headline>
+    <description>Heavy rainfall of 150mm recorded in past 2 hours. Mithi river overflowing. Water logging expected to reach 3 feet by 5 PM.</description>
+    <instruction>Evacuate ground floor immediately. Move to higher ground. Do not use Western Express Highway. Nearest Shelter: St. Mary's School.</instruction>
+    <area>
+      <areaDesc>Andheri East, Kurla West, Bandra Kurla Complex</areaDesc>
+      <circle>19.1136,72.8697 5.0</circle>
+    </area>
+  </info>
+  
+  <!-- Marathi Version -->
+  <info>
+    <language>mr-IN</language>
+    <category>Met</category>
+    <event>अचानक पूर</event>
+    <urgency>तात्काळ</urgency>
+    <severity>अत्यंत गंभीर</severity>
+    <certainty>निरीक्षित</certainty>
+    <eventCode>
+      <valueName>SAME</valueName>
+      <value>FFW</value>
+    </eventCode>
+    <headline>रेड अलर्ट: अंधेरी पूर्वमध्ये अचानक पूर</headline>
+    <description>गेल्या 2 तासांत 150 मिमी पाऊस नोंदवला. मिठी नदी ओसंडून वाहत आहे. संध्याकाळी 5 वाजेपर्यंत पाणी 3 फूट वर जाण्याची शक्यता.</description>
+    <instruction>तळमजला ताबडतोब रिकामा करा. उंच जमिनीवर जा. वेस्टर्न एक्सप्रेस हायवे वापरू नका. जवळचे आश्रयस्थान: सेंट मेरी स्कूल.</instruction>
+    <area>
+      <areaDesc>अंधेरी पूर्व, कुर्ला पश्चिम, बांद्रा कुर्ला कॉम्प्लेक्स</areaDesc>
+      <circle>19.1136,72.8697 5.0</circle>
+    </area>
+  </info>
+</alert>
